@@ -1,0 +1,120 @@
+# Exact regime windows from the paper
+regimes:
+  low_width_range_bound:
+    train_start: "2019-02-06"
+    train_end:   "2019-12-22"
+    test_start:  "2019-12-23"
+    test_end:    "2020-03-12"
+
+  trending:
+    train_start: "2020-03-13"
+    train_end:   "2020-11-08"
+    test_start:  "2020-11-09"
+    test_end:    "2021-01-08"
+
+  high_width_range_bound:
+    train_start: "2021-01-09"
+    train_end:   "2022-02-23"
+    test_start:  "2022-02-24"
+    test_end:    "2022-06-07"
+
+  total_period:
+    train_start: "2019-02-06"
+    train_end:   "2022-06-07"
+    test_start:  "2022-06-08"
+    test_end:    "2023-01-03"
+
+# Crypto assets
+crypto_tickers:
+  - "BTC-USD"
+  - "ETH-USD"
+  - "LTC-USD"
+  - "LINK-USD"
+  - "BCH-USD"
+  - "UNI3-USD"
+  - "XLM-USD"
+  - "FIL-USD"
+  - "BNB-USD"
+  - "SOL-USD"
+  - "XRP-USD"
+  - "ADA-USD"
+  - "SHIB-USD"
+  - "TON11419-USD"
+  - "DOGE-USD"
+  - "AVAX-USD"
+  - "TRX-USD"
+  - "DOT-USD"
+  - "MATIC-USD"
+  - "ETC-USD"
+
+# Paper-reported A2C behavioral hyperparameters by regime
+behavioral_params:
+  loss_aversion:
+    low_width_range_bound:
+      theta_loss: -0.06
+      theta_gain: 0.04
+      kappa_loss: 0.22
+      kappa_gain: 0.18
+      eta_LA: 0.78
+    trending:
+      theta_loss: -0.02
+      theta_gain: 0.07
+      kappa_loss: 0.10
+      kappa_gain: 0.12
+      eta_LA: 0.90
+    high_width_range_bound:
+      theta_loss: -0.08
+      theta_gain: 0.03
+      kappa_loss: 0.28
+      kappa_gain: 0.21
+      eta_LA: 0.72
+    total_period:
+      theta_loss: -0.07
+      theta_gain: 0.05
+      kappa_loss: 0.25
+      kappa_gain: 0.15
+      eta_LA: 0.75
+
+  overconfidence:
+    low_width_range_bound:
+      theta_up: 0.06
+      theta_dd: -0.07
+      lambda_up: 0.26
+      lambda_dd: 0.20
+      eta_OC: 1.18
+    trending:
+      theta_up: 0.09
+      theta_dd: -0.04
+      lambda_up: 0.14
+      lambda_dd: 0.10
+      eta_OC: 1.12
+    high_width_range_bound:
+      theta_up: 0.07
+      theta_dd: -0.08
+      lambda_up: 0.24
+      lambda_dd: 0.22
+      eta_OC: 1.20
+    total_period:
+      theta_up: 0.08
+      theta_dd: -0.05
+      lambda_up: 0.16
+      lambda_dd: 0.14
+      eta_OC: 1.15
+
+# Paper expected FCR results (A2C)
+expected_fcr:
+  loss_aversion:
+    low_width_range_bound: 1.313
+    trending: 1.328
+    high_width_range_bound: 0.843
+    total_period: 1.552
+  overconfidence:
+    low_width_range_bound: 1.105
+    trending: 2.176
+    high_width_range_bound: 0.715
+    total_period: 1.130
+  neutral:
+    low_width_range_bound: 1.107
+    trending: 1.728
+    high_width_range_bound: 0.659
+    total_period: 1.571
